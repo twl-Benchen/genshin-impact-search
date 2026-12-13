@@ -46,8 +46,11 @@ def load():
 def page(it):
     path = os.path.join(ROOT, 'img', it['image'])
     with open(path, 'rb') as fh:
-        ver = hashlib.sha1(fh.read()).hexdigest()[:8]  # 換圖時網址跟著變，避免拿到舊圖
-    img_url = f'{BASE}img/{it["image"]}?v={ver}'
+        ver = hashlib.sha1(fh.read()).hexdigest()[:8]  # 只用在網頁裡的 <img>，避免瀏覽器拿到舊圖
+    # og:image 不加 ?v=：正式頁加了查詢字串後 LINE 預覽卡整張空白（2026-12-13），測試頁都沒加。
+    # 要換圖就改檔名（例如 demo-2.jpg），LINE 是用網頁網址快取預覽的。
+    img_url = f'{BASE}img/{it["image"]}'
+    # 不寫 og:url：LINE 可能拿 og:url 當快取鍵，貼 ?v=2 重測時會被導回已快取失敗的原網址。
     page_url = f'{BASE}{it["slug"]}/'
     mime = MIME[os.path.splitext(it['image'])[1].lower()]
     size = ''
@@ -60,7 +63,7 @@ def page(it):
         if abs(w * 4 - h * 3) > max(w, h) // 50:
             warn = f'（注意：{w}x{h} 不是 3:4，預覽卡可能會裁切或縮小）'
     alt = html.escape(it.get('alt', ''))
-    # 沒有 <title>、內文沒有文字，只有圖片（alt 給讀螢幕軟體用）
+    # 沒有 <title>；內文跟實測頁一樣有一行字（og:description 是零寬空白時，LINE 不會拿內文當說明）
     doc = f'''<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -70,16 +73,16 @@ def page(it):
 <meta property="og:title" content="{ZWSP}">
 <meta property="og:description" content="{ZWSP}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{page_url}">
 <meta property="og:image" content="{img_url}">
 <meta property="og:image:secure_url" content="{img_url}">
 <meta property="og:image:type" content="{mime}">
 {size}<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{img_url}">
-<style>html,body{{margin:0;background:#F6F2EA}}img{{display:block;max-width:100%;max-height:100vh;margin:auto}}</style>
+<style>html,body{{margin:0;background:#F6F2EA;color:#8a8070;font-family:sans-serif}}img{{display:block;max-width:100%;max-height:92vh;margin:auto}}p{{text-align:center;font-size:13px}}</style>
 </head>
 <body>
 <img src="../img/{html.escape(it['image'])}?v={ver}" alt="{alt}">
+<p>{alt or '原神關鍵字圖卡'}</p>
 </body>
 </html>
 '''

@@ -29,7 +29,7 @@
 | `README.md` | 只寫網站功能與用法（使用者要求）；不放開發者內容、不放致謝與聲明 |
 | `docs/DEVELOPMENT.md` | 開發者說明（技術概要、檔案結構、本機執行、新增角色、維護腳本），README 不連過去 |
 | `scripts/update-merge-version.mjs` | 依 `merge/*` 內容雜湊更新 `merge.html` 的 `?v=`；**改了 `merge/` 底下的檔案後一定要跑** |
-| `k/`、`k/keywords.json`、`scripts/make-line-keyword-pages.py` | LINE 社群關鍵字圖卡頁：社群「自動回應」回一個 `k/<slug>/` 網址，LINE 預覽卡直接跳出大圖。新增：3:4 圖（建議 1200×1600）放 `k/img/`、`keywords.json` 加一行（slug 只用小寫英數與減號），再執行腳本（需要 Pillow，會一併產生 `k/index.html` 清單、刪掉 json 已移除的頁）。og:title／og:description 一律零寬空白、沒有 `<title>`、內文只有圖片；og:image 帶 `?v=圖片雜湊`。不從網站連過去 |
+| `k/`、`k/keywords.json`、`scripts/make-line-keyword-pages.py` | LINE 社群關鍵字圖卡頁：社群「自動回應」回一個 `k/<slug>/` 網址，LINE 預覽卡直接跳出大圖。新增：3:4 圖（建議 1200×1600）放 `k/img/`、`keywords.json` 加一行（slug 只用小寫英數與減號），再執行腳本（需要 Pillow，會一併產生 `k/index.html` 清單、刪掉 json 已移除的頁）。og:title／og:description 一律零寬空白、沒有 `<title>`、內文只有圖片；og:image 不加查詢字串、不寫 og:url（加了 LINE 預覽空白），換圖要改檔名。不從網站連過去 |
 
 資料用 `<script>` 載入而不是 `fetch` JSON，這樣直接雙擊 `index.html`（`file://`）也能用。
 
