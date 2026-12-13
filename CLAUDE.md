@@ -29,6 +29,7 @@
 | `README.md` | 只寫網站功能與用法（使用者要求）；不放開發者內容、不放致謝與聲明 |
 | `docs/DEVELOPMENT.md` | 開發者說明（技術概要、檔案結構、本機執行、新增角色、維護腳本），README 不連過去 |
 | `scripts/update-merge-version.mjs` | 依 `merge/*` 內容雜湊更新 `merge.html` 的 `?v=`；**改了 `merge/` 底下的檔案後一定要跑** |
+| `t/`、`scripts/make-line-preview-test.py` | LINE 連結預覽卡測試頁（2026-12，測圖片比例上限與說明欄能壓多小），每個 `t/<id>/` 一組 og 標籤；不從網站連過去。改測試內容就改腳本再執行，測完可整個刪掉 |
 
 資料用 `<script>` 載入而不是 `fetch` JSON，這樣直接雙擊 `index.html`（`file://`）也能用。
 
