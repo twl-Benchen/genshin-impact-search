@@ -147,6 +147,7 @@
 - 框的大小只看比例，600×800 以上就清楚；JPG／PNG／WebP、約 8 MB 都抓得到；og:image:width/height 可省略。
 - 文字區最矮：og:title 和 og:description 都放零寬空白（仍會留一塊固定高度的空白）；沒有 og:description 時 LINE 會拿網頁內文當說明。
 - LINE 會快取預覽，同一網址要重測就加 `?v=2`。爬蟲不跑 JS。
+- 第二輪測試頁 `t2/`（`scripts/make-line-preview-test2.py` 產生）：直接圖片網址、影片卡（og:video、twitter player）、4:5、5:6、完全沒文字。測完連同腳本一起刪掉，不要動 `k/`。
 
 ## 踩過的坑
 
