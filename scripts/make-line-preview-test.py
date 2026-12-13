@@ -44,7 +44,10 @@ def make_image(name, w, h, label, fmt='JPEG', noise=False, quality=88):
         d.text((t + 4, h * i // 10), f'{i * 10}%', font=f, fill=(90, 90, 110), anchor='lm')
         d.text((w * i // 10, t + 4), f'{i * 10}%', font=ftop, fill=(90, 90, 110), anchor='mt')
     # 中央大字
-    big = font(max(16, min(w, h) // 5))
+    bs = max(16, min(w, h) // 5)
+    while bs > 16 and d.textlength(label['ratio'], font=font(bs)) > w * 0.8:
+        bs -= 4  # 字太長（例如 3:4 WebP）就縮小，避免超出圖片
+    big = font(bs)
     mid = font(max(12, min(w, h) // 12))
     cx, cy = w // 2, h // 2
     d.text((cx, cy - min(w, h) // 10), label['ratio'], font=big, fill=(59, 66, 85), anchor='mm')
