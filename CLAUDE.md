@@ -29,7 +29,7 @@
 | `README.md` | 只寫網站功能與用法（使用者要求）；不放開發者內容、不放致謝與聲明 |
 | `docs/DEVELOPMENT.md` | 開發者說明（技術概要、檔案結構、本機執行、新增角色、維護腳本），README 不連過去 |
 | `scripts/update-merge-version.mjs` | 依 `merge/*` 內容雜湊更新 `merge.html` 的 `?v=`；**改了 `merge/` 底下的檔案後一定要跑** |
-| `t/`、`scripts/make-line-preview-test.py` | LINE 連結預覽卡測試頁（2026-12，測圖片比例上限與說明欄能壓多小），每個 `t/<id>/` 一組 og 標籤；不從網站連過去。改測試內容就改腳本再執行，測完可整個刪掉 |
+| `k/`、`k/keywords.json`、`scripts/make-line-keyword-pages.py` | LINE 社群關鍵字圖卡頁：社群「自動回應」回一個 `k/<slug>/` 網址，LINE 預覽卡直接跳出大圖。新增：3:4 圖（建議 1200×1600）放 `k/img/`、`keywords.json` 加一行（slug 只用小寫英數與減號），再執行腳本（需要 Pillow，會一併產生 `k/index.html` 清單、刪掉 json 已移除的頁）。og:title／og:description 一律零寬空白、沒有 `<title>`、內文只有圖片；og:image 帶 `?v=圖片雜湊`。不從網站連過去 |
 
 資料用 `<script>` 載入而不是 `fetch` JSON，這樣直接雙擊 `index.html`（`file://`）也能用。
 
@@ -140,6 +140,13 @@
 - 標題副標是「(需要登入𝕏帳號)」。
 - 設定面板底色參考 HoYoWiki 的深藍色（`#3A4357`）。面板順序：搜尋邏輯 → 搜尋語言（2×2）→ 結果類型（2×2）→ 排序 → 日期範圍 → 熱門度門檻 → 進階搜尋（最下面）。
 - 改動先推到分支並提供預覽網址，使用者看過、說「直接併」後才開 PR 並合併。
+
+## LINE 預覽卡實測結論（2026-12，測試頁 `t/` 已刪除）
+
+- 3:4 直圖最大且不裁；比 3:4 更高的置中裁成 3:4；橫圖框約 16:9；1:1 會縮小加模糊邊。
+- 框的大小只看比例，600×800 以上就清楚；JPG／PNG／WebP、約 8 MB 都抓得到；og:image:width/height 可省略。
+- 文字區最矮：og:title 和 og:description 都放零寬空白（仍會留一塊固定高度的空白）；沒有 og:description 時 LINE 會拿網頁內文當說明。
+- LINE 會快取預覽，同一網址要重測就加 `?v=2`。爬蟲不跑 JS。
 
 ## 踩過的坑
 
