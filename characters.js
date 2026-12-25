@@ -180,6 +180,8 @@ const CHARACTERS = [
       img: 'https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/11/02/2a47d99d2fa2eb30907e823a96c7d8c5_8356923139176660487.png?x-oss-process=image%2Fformat%2Cwebp' },
     { id: 'Valeriy', name: '瓦列里', element: 'Electro', rarity: 4, tags: { en: 'Valeriy', ja: 'バレリー', tw: '瓦列里', cn: '瓦列里' },
       img: 'https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/11/04/08b8d6675d4ddf956f7d46aba8d51fd1_3498151149710385733.png?x-oss-process=image%2Fformat%2Cwebp' },
+    { id: 'Danica', name: '達妮卡', element: 'Electro', rarity: 5, tags: { en: 'Danica', ja: 'ダニカ', tw: '達妮卡', cn: '达妮卡' },
+      img: 'https://enka.network/ui/UI_AvatarIcon_Danica.png' },
 
     // Dendro
     { id: 'Tighnari', name: '提納里', element: 'Dendro', rarity: 5, tags: { en: 'Tighnari', ja: 'ティナリ', tw: '提納里', cn: '提纳里' },
@@ -250,6 +252,8 @@ const CHARACTERS = [
       img: 'https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/06/29/4ee285b198b7bb8dba2a0a63aa9ffc9f_7866102664638374858.png' },
     { id: 'Odette', name: '奧黛塔', element: 'Cryo', rarity: 5, tags: { en: 'Odette', ja: 'オデット', tw: '奧黛塔', cn: '奥黛塔' },
       img: 'https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/08/07/963982ad49601f7de6a5ab1a364989f7_3689152522029267720.png' },
+    { id: 'Anastasya', name: '安娜絲塔夏', element: 'Cryo', rarity: 5, tags: { en: 'Anastasya', ja: 'アナスターシャ', tw: '安娜絲塔夏', cn: '安娜丝塔夏' },
+      img: 'https://enka.network/ui/UI_AvatarIcon_Anastasya.png' },
 
     // Geo
     { id: 'YunJin', name: '雲堇', element: 'Geo', rarity: 4, tags: { en: 'YunJin', ja: '雲菫', tw: '雲堇', cn: '云堇' },
