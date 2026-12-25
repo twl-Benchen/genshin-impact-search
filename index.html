@@ -65,7 +65,7 @@
         body {
             --tint: rgba(211, 188, 142, 0.22);
             margin: 0;
-            padding: 10px 10px calc(var(--bar-h) + 20px);
+            padding: 10px 10px calc(var(--bar-h) + 70px); /* 底部多留空間，捲到底時 LINE 圖示不會蓋住最後一排 */
             font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
             color: var(--navy);
             background-color: var(--cream-light);
@@ -474,7 +474,7 @@
         #line-community-icon {
             position: fixed;
             bottom: calc(var(--bar-h) + 15px);
-            left: 5px;
+            right: 5px;
             z-index: 1000;
             transition: bottom 0.3s ease;
         }
